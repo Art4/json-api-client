@@ -33,7 +33,7 @@ Never commit on `v1.x`: every change goes on a branch, named `<issue-nr>-<short>
 ## Pull requests
 
 - Open a pull request against `v1.x`. It closes its ticket with `Closes #<n>`; a pull request that delivers only a part says "Part of #<n>" and what stays open.
-- Run `composer test` (PHPStan, PHPUnit, code style as dry run) in Docker before opening it. The human merges, never the agent. Before it asks, every check is green: the PHPUnit matrix (PHP 8.1 to 8.5) in CI, code style and PHPStan. Wait for CI, then ask. Merges are merge commits, like in the existing history.
+- Run `composer test` (PHPStan, PHPUnit, code style as dry run) in Docker before opening it. The human merges, never the agent. Before it asks, every check is green: the PHPUnit matrix (PHP 8.1 to 8.5) in CI, code style, PHPStan and the Roave BC check (`.github/workflows/bc-check.yml`, CI only). Wait for CI, then ask. Merges are merge commits, like in the existing history.
 - **CHANGELOG**: a pull request adds its entry to `[Unreleased]` in `CHANGELOG.md` itself when the change concerns users of the library (public API, behaviour, supported PHP versions, deprecations, fixes). Use one line under *Added*, *Changed*, *Deprecated*, *Removed*, *Fixed* or *Security* ([Keep a Changelog](https://keepachangelog.com)). Changes to the development setup, CI and docs get no entry. The description says "CHANGELOG: entry added" or "CHANGELOG: none needed, because …".
 
 ## Licensing
