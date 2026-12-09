@@ -86,4 +86,4 @@ together with the 1.1 work.
 `tests/BC` holds tests for the interfaces. The CI runs PHPUnit, PHPStan and the code-style check. The job `BC check (Roave)`
 (`.github/workflows/bc-check.yml`) compares the public API with the last release tag using the
 [Roave BackwardCompatibilityCheck](https://github.com/Roave/BackwardCompatibilityCheck); it skips what is marked `@internal`.
-The check runs in CI only, not in `composer test`.
+Locally, `composer bc-check` runs it in the Docker container; it is not part of `composer test`.
