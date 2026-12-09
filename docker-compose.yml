@@ -3,18 +3,18 @@
 
 services:
     php:
-        # Info to build the Docker image
         build:
-            # Specify where the Dockerfile is located (e.g. in the root directory of the project)
             context: .docker
-            # Specify the name of the Dockerfile for changing the PHP version
-            dockerfile: PHP84-Dockerfile
-        # Modifiy Ports for every project: <outside>:<inside>
-        ports:
-            - 8200:80
-        # environment: # You can use this section to set environment variables. But you can also use the .env file.
-        #     - DATABASE_URL=mysql://root:root@db/database_name
+            args:
+                # Change the PHP version for local work: PHP_VERSION=8.1 docker compose build
+                PHP_VERSION: ${PHP_VERSION:-8.4}
+        # Run as the host user, so files in the project belong to you, not to root.
+        # Set HOST_UID and HOST_GID if your user is not 1000:1000.
+        user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
         volumes:
-            # Location of the project for php-fpm. Note this should be the same for NGINX.*
             - ./:/var/www/project/
+            # Composer and pipx caches
+            - home:/home/php
 
+volumes:
+    home:
