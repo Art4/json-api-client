@@ -12,7 +12,9 @@ RUN apt-get update \
 
 COPY build/php/custom.ini /usr/local/etc/php/conf.d/
 
-RUN pecl install xdebug && docker-php-ext-enable xdebug
+# Install extensions with PIE (PECL is deprecated)
+COPY --from=ghcr.io/php/pie:bin /pie /usr/bin/pie
+RUN pie install xdebug/xdebug
 
 RUN php --version
 
