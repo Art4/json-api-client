@@ -37,3 +37,17 @@ Never commit on `v1.x`: every change goes on a branch, named `<issue-nr>-<short>
 ## Licensing
 
 The project follows REUSE. Every new file under `src/` and `tests/` carries an SPDX header like the existing files; `docker compose run --rm php composer reuse-lint` has to pass.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues (`gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` in the repo root. See `docs/agents/domain.md`.
