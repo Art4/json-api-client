@@ -14,7 +14,7 @@ docker compose run --rm php composer test
 
 Locally there is one PHP version, 8.4 by default. Switch with `PHP_VERSION=8.1 docker compose build`, then `docker compose run --rm php composer install`. The matrix PHP 8.1 to 8.5 runs only in CI: do not run it locally. There is no `composer.lock` (`config.lock` is `false`), so every `composer install` resolves the dependencies fresh. The container runs as user 1000:1000; set `HOST_UID` and `HOST_GID` if yours differs.
 
-`composer codestyle` **rewrites files**; `composer test` only checks. The Composer scripts are the interface: look at `scripts` in `composer.json` instead of calling the tools directly.
+`composer codestyle` **rewrites files**; `composer test` only checks. `composer bc-check` runs the Roave BC check against the last release tag (it is not part of `composer test`). The Composer scripts are the interface: look at `scripts` in `composer.json` instead of calling the tools directly.
 
 ## Compatibility
 
@@ -33,7 +33,7 @@ Never commit on `v1.x`: every change goes on a branch, named `<issue-nr>-<short>
 ## Pull requests
 
 - Open a pull request against `v1.x`. It closes its ticket with `Closes #<n>`; a pull request that delivers only a part says "Part of #<n>" and what stays open.
-- Run `composer test` (PHPStan, PHPUnit, code style as dry run) in Docker before opening it. The human merges, never the agent. Before it asks, every check is green: the PHPUnit matrix (PHP 8.1 to 8.5) in CI, code style and PHPStan. Wait for CI, then ask. Merges are merge commits, like in the existing history.
+- Run `composer test` (PHPStan, PHPUnit, code style as dry run) in Docker before opening it. The human merges, never the agent. Before it asks, every check is green: the PHPUnit matrix (PHP 8.1 to 8.5) in CI, code style, PHPStan and the Roave BC check (`composer bc-check` locally, the job in `.github/workflows/bc-check.yml` in CI). Wait for CI, then ask. Merges are merge commits, like in the existing history.
 - **CHANGELOG**: a pull request adds its entry to `[Unreleased]` in `CHANGELOG.md` itself when the change concerns users of the library (public API, behaviour, supported PHP versions, deprecations, fixes). Use one line under *Added*, *Changed*, *Deprecated*, *Removed*, *Fixed* or *Security* ([Keep a Changelog](https://keepachangelog.com)). Changes to the development setup, CI and docs get no entry. The description says "CHANGELOG: entry added" or "CHANGELOG: none needed, because …".
 
 ## Licensing

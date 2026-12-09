@@ -57,4 +57,4 @@ Used by `/continuous-refactoring-run`.
 - **Claim**: `gh issue edit <n> --add-assignee @me`.
 - **Rejected**: an issue closed as not planned, the reason in its closing comment: `gh issue close <n> --reason "not planned" --comment "<reason>"`. Found again with **Search**, its query extended by `reason:"not planned"`.
 - **Blocked by**: a line `Blocked by: #<n>, #<n>` in the issue's description. The issue is unblocked when every issue on that line is done.
-- **BC promise**: `docs/bc-promise.md` (a draft until the maintainer has answered its open questions).
+- **BC promise**: `docs/bc-promise.md`.

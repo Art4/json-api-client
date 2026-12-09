@@ -1,7 +1,7 @@
 # Backward compatibility promise
 
-> **DRAFT.** Parts are read from the repository, parts are the maintainer's answers (2026-12-09). The maintainer still has to
-> confirm the whole document. A line marked **Open** is not settled and is not a promise.
+> Confirmed by the maintainer on 2026-12-09. Two points are still open and marked **Open**; they are not part of the promise
+> until they are settled.
 
 This document is written for the users of `art4/json-api-client`: applications and libraries that require the package.
 
@@ -83,5 +83,7 @@ together with the 1.1 work.
 
 ## 14. How the promise is checked
 
-`tests/BC` holds tests for the interfaces. The CI runs PHPUnit, PHPStan and the code-style check. Adding
-[Roave BackwardCompatibilityCheck](https://github.com/Roave/BackwardCompatibilityCheck) to the CI is planned; it does not exist yet.
+`tests/BC` holds tests for the interfaces. The CI runs PHPUnit, PHPStan and the code-style check. The job `BC check (Roave)`
+(`.github/workflows/bc-check.yml`) compares the public API with the last release tag using the
+[Roave BackwardCompatibilityCheck](https://github.com/Roave/BackwardCompatibilityCheck); it skips what is marked `@internal`.
+Locally, `composer bc-check` runs it in the Docker container; it is not part of `composer test`.
