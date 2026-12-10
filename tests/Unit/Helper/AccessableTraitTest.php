@@ -61,7 +61,7 @@ class AccessableTraitTest extends TestCase
 
         try {
             $resource->get($key);
-        } catch (AccessException $th) {
+        } catch (AccessException) {
             // ignore AccessException
         }
     }

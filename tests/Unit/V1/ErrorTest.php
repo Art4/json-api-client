@@ -50,7 +50,7 @@ class ErrorTest extends TestCase
         $error = new Error($object, $this->manager, $this->parent);
 
         /** @phpstan-ignore-next-line */
-        $this->assertInstanceOf('Art4\JsonApiClient\V1\Error', $error);
+        $this->assertInstanceOf(\Art4\JsonApiClient\V1\Error::class, $error);
         /** @phpstan-ignore-next-line */
         $this->assertInstanceOf(Accessable::class, $error);
         $this->assertSame($error->getKeys(), ['id', 'links', 'status', 'code', 'title', 'detail', 'source', 'meta']);
