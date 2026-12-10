@@ -52,7 +52,7 @@ final class ResourceCollection extends AbstractElement
     {
         try {
             return parent::get($key);
-        } catch (AccessException $e) {
+        } catch (AccessException) {
             throw new AccessException('"' . $key . '" doesn\'t exist in this resource.');
         }
     }

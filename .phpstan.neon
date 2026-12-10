@@ -11,8 +11,9 @@ parameters:
 		- src/
 		- tests/
 
+	# Not the whole vendor/: rector/rector ships an empty PHPUnit TestCase stub that hides the real one
 	scanDirectories:
-		- vendor
+		- vendor/phpunit
 
 	treatPhpDocTypesAsCertain: false
 

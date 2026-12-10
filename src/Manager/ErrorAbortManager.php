@@ -22,8 +22,6 @@ use Art4\JsonApiClient\Manager;
  */
 final class ErrorAbortManager implements Manager
 {
-    private Factory $factory;
-
     /** @var array<string, mixed> */
     private array $config = [];
 
@@ -35,10 +33,7 @@ final class ErrorAbortManager implements Manager
     /**
      * Create a Manager
      */
-    public function __construct(Factory $factory)
-    {
-        $this->factory = $factory;
-    }
+    public function __construct(private readonly Factory $factory) {}
 
     /**
      * Parse the input

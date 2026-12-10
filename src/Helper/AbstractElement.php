@@ -21,20 +21,13 @@ abstract class AbstractElement implements Accessable, Element
 {
     use AccessableTrait;
 
-    private Manager $manager;
-
-    private Accessable $parent;
-
     /**
      * Sets the manager and parent
      *
      * @param mixed $data The data for this Element
      */
-    public function __construct(mixed $data, Manager $manager, Accessable $parent)
+    public function __construct(mixed $data, private Manager $manager, private Accessable $parent)
     {
-        $this->manager = $manager;
-        $this->parent = $parent;
-
         $this->parse($data);
     }
 

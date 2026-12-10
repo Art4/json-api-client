@@ -38,7 +38,7 @@ final class ResourceNull implements Accessable, Element
         if (!is_int($key) && !is_string($key) && (!is_object($key) || !$key instanceof AccessKey)) {
             trigger_error(sprintf(
                 '%s::has(): Providing Argument #1 ($key) as `%s` is deprecated since 1.2.0, please provide as `int|string` instead.',
-                get_class($this),
+                self::class,
                 gettype($key)
             ), \E_USER_DEPRECATED);
         }
@@ -61,7 +61,7 @@ final class ResourceNull implements Accessable, Element
      *
      * @param int|string|AccessKey<string> $key The key of the value
      */
-    public function get($key): void
+    public function get($key): never
     {
         throw new AccessException('A ResourceNull has no values.');
     }
