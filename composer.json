@@ -19,7 +19,8 @@
         "friendsofphp/php-cs-fixer": "^3.64",
         "phpstan/phpstan": "^2.0",
         "phpstan/phpstan-phpunit": "^2.0",
-        "phpunit/phpunit": "^10.4 || ^11.0 || ^12.0"
+        "phpunit/phpunit": "^10.4 || ^11.0 || ^12.0",
+        "rector/rector": "^2.9"
     },
     "autoload": {
         "psr-4": {
@@ -37,12 +38,14 @@
         "coverage": "phpunit --coverage-html=\".phpunit.cache/code-coverage\"",
         "phpstan": "phpstan analyze --memory-limit 512M --configuration .phpstan.neon",
         "phpunit": "phpunit",
+        "rector": "rector",
         "reuse-annotate": "pipx run reuse annotate src tests --license=\"GPL-3.0-or-later\" --copyright=\"2015-2023 Artur Weigandt https://wlabs.de/kontakt\" --recursive --exclude-year --copyright-style=\"spdx\"",
         "reuse-lint": "pipx run reuse --suppress-deprecation lint",
         "test": [
             "@phpstan",
             "@phpunit",
-            "@codestyle --dry-run --diff"
+            "@codestyle --dry-run --diff",
+            "@rector --dry-run"
         ]
     },
     "config": {
