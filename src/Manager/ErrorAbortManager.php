@@ -33,9 +33,7 @@ final class ErrorAbortManager implements Manager
     /**
      * Create a Manager
      */
-    public function __construct(private readonly Factory $factory)
-    {
-    }
+    public function __construct(private readonly Factory $factory) {}
 
     /**
      * Parse the input

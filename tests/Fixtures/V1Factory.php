@@ -17,9 +17,7 @@ final class V1Factory implements FactoryInterface
     /**
      * Create a factory
      */
-    public function __construct(public TestCase $testcase)
-    {
-    }
+    public function __construct(public TestCase $testcase) {}
 
     /**
      * Create a new instance of a class
