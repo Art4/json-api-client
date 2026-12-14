@@ -17,7 +17,7 @@ use SplStack;
  *
  * @internal
  */
-final class AccessKey extends SplStack
+final class AccessKey extends SplStack implements \Stringable
 {
     /**
      * Transforms the Key to a string

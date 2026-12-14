@@ -14,15 +14,10 @@ use PHPUnit\Framework\TestCase;
 
 final class V1Factory implements FactoryInterface
 {
-    public TestCase $testcase;
-
     /**
      * Create a factory
      */
-    public function __construct(TestCase $testcase)
-    {
-        $this->testcase = $testcase;
-    }
+    public function __construct(public TestCase $testcase) {}
 
     /**
      * Create a new instance of a class

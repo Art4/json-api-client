@@ -49,7 +49,7 @@ final class Parser
     {
         try {
             static::parseResponseString($jsonString);
-        } catch (Exception $e) {
+        } catch (Exception) {
             return false;
         }
 
@@ -63,7 +63,7 @@ final class Parser
     {
         try {
             static::parseRequestString($jsonString);
-        } catch (Exception $e) {
+        } catch (Exception) {
             return false;
         }
 
